@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menú Principal — UTESUR</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --border: #cbd5e1;
+      --accent-soft: #eff6ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .line-1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .line-2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #dbeafe;
+    }
+
+    .line-3 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      opacity: 0.96;
+    }
+
+    .line-4 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .toolbar {
+      padding: 16px 32px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar input {
+      min-width: 260px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+
+    .toolbar button {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover {
+      background: var(--primary-dark);
+    }
+
+    .content {
+      padding: 28px 32px 34px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h2.section-gap {
+      margin-top: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--accent-soft);
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.12);
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 4px 0 0;
+      line-height: 1.35;
+    }
+
+    .card-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    footer {
+      padding: 0 32px 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      .toolbar { display: none; }
+      .container { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-lines">
+        <h1 class="line-1">Universidad Tecnológica del Sur</h1>
+        <p class="line-2">UTESUR</p>
+        <p class="line-3">Cuatrimestre Enero-Abril 2027</p>
+        <p class="line-4">Departamento de Educación Virtual</p>
+      </div>
+      <div style="text-align:right; font-size:0.86rem; opacity:0.95;">
+        Menú Principal<br />
+        10 páginas vinculadas
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <input id="searchMenu" type="search" placeholder="Buscar consolidado, resumen o carrera..." />
+      <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+
+    <div class="content">
+      <h2>Consolidados Generales</h2>
+      <div class="grid" id="generalGrid">
+        <a class="card" href="horario_general_consolidado_2027-v2.html" data-keywords="horario general consolidado todas carreras">
+          <div>
+            <p class="card-title">Horario General Consolidado</p>
+            <p class="card-desc">Vista semanal unificada con filtros por carrera, profesor y búsqueda.</p>
+          </div>
+          <span class="card-link">Abrir →</span>
+        </a>
+
+        <a class="card" href="resumen_asignaturas_profesores_2027-v2.html" data-keywords="resumen asignaturas profesores kpis conteo">
+          <div>
+            <p class="card-title">Resumen de Asignaturas y Profesores</p>
+            <p class="card-desc">Indicadores, asignaturas por carrera y listado de profesores únicos.</p>
+          </div>
+          <span class="card-link">Abrir →</span>
+        </a>
+      </div>
+
+      <h2 class="section-gap">Horarios por Carrera</h2>
+      <div class="grid" id="careersGrid">
+        <a class="card" href="horario_agronomia_2027.html" data-keywords="agronomia 1 7">
+          <div>
+            <p class="card-title">Agronomía</p>
+            <p class="card-desc">Programación semanal (1.er y 7.º cuatrimestre).</p>
+          </div>
+          <span class="card-link">Abrir →</span>
+        </a>
+
+        <a class="card" href="horario_bioanalisis_2027.html" data-keywords="bioanalisis 1 4">
+          <div>
+            <p class="card-title">Bioanálisis</p>
+            <p class="card-desc">Programación semanal (1.er y 4.º cuatrimestre).</p>
+          </div>
+          <span class="card-link">Abrir →</span>
+        </a>
+
+        <a class="card" href="horario_contabilidad_2027.html" data-keywords="contabilidad 3 5">
+          <div>
+            <p class="card-title">Contabilidad</p>
+            <p class="card-desc">Programación semanal (3.er y 5.º cuatrimestre).</p>
+          </div>
+          <span class="card-link">Abrir →</span>
+        </a>
+
+        <a class="card" href="horario_enfermeria_2027.html" data-keywords="enfermeria planes">
+          <div>
+            <p class="card-title">Enfermería</p>
+            <p class="card-desc">Programación semanal por secciones y planes de estudio.</p>
+          </div>
+          <span class="card-link">Abrir →</span>
+        </a>
+
+        <a class="card" href="horario_informatica_2027.html" data-keywords="informatica sistemas">
+          <div>
+            <p class="card-title">Informática</p>
+            <p class="card-desc">Programación semanal del 3.er al 12.º cuatrimestre.</p>
+          </div>
+          <span class="card-link">Abrir →</span>
+        </a>
+
+        <a class="card" href="horario_ingenieria_ciberseguridad_2027.html" data-keywords="ingenieria ciberseguridad tics">
+          <div>
+            <p class="card-title">Ingeniería en Ciberseguridad</p>
+            <p class="card-desc">Programación semanal (2.º a 5.º/6.º cuatrimestre).</p>
+          </div>
+          <span class="card-link">Abrir →</span>
+        </a>
+
+        <a class="card" href="horario_psicologia_educativa_2027.html" data-keywords="psicologia educativa">
+          <div>
+            <p class="card-title">Psicología Educativa</p>
+            <p class="card-desc">Programación semanal (5.º al 11.º cuatrimestre).</p>
+          </div>
+          <span class="card-link">Abrir →</span>
+        </a>
+
+        <a class="card" href="horario_psicologia_general_2027.html" data-keywords="psicologia general">
+          <div>
+            <p class="card-title">Psicología General</p>
+            <p class="card-desc">Programación semanal (1.º al 12.º cuatrimestre).</p>
+          </div>
+          <span class="card-link">Abrir →</span>
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      Coloca este archivo en la misma carpeta que los 10 archivos HTML de horarios y resúmenes para que todos los enlaces funcionen sin cambios.
+    </footer>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("searchMenu");
+    const cards = [...document.querySelectorAll(".card")];
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      for (const card of cards) {
+        const text = `${card.textContent} ${card.dataset.keywords || ""}`.toLowerCase();
+        card.style.display = !q || text.includes(q) ? "flex" : "none";
+      }
+    });
+  </script>
+</body>
+</html>

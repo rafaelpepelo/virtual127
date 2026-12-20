@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIVERSIDAD TECNOLOGICA DEL SUR — DEPARTAMENTO DE CLASES VIRTUALES</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --border: #cbd5e1;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.28rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+
+    .controls {
+      padding: 16px 28px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    select, button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button:hover { background: var(--primary-dark); }
+
+    .table-wrap {
+      padding: 20px 28px 28px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      vertical-align: top;
+      padding: 10px;
+    }
+
+    thead th {
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: center;
+      padding: 12px 8px;
+    }
+
+    thead th.time-col {
+      width: 110px;
+      background: var(--primary-dark);
+    }
+
+    tbody th.time-slot {
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      text-align: center;
+      vertical-align: middle;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .card:last-child { margin-bottom: 0; }
+
+    .card .subject {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .card .meta {
+      color: var(--muted);
+      font-size: 0.77rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .empty {
+      color: #cbd5e1;
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 12px 0;
+    }
+
+    footer {
+      padding: 0 28px 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      .controls { display: none; }
+      .container { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>UNIVERSIDAD TECNOLOGICA DEL SUR</h1>
+        <p>DEPARTAMENTO DE CLASES VIRTUALES &bull; CUATRIMESTRE ENERO-ABRIL 2027 CARRERA BIOANALISIS</p>
+      </div>
+      <div style="text-align:right; font-size:0.85rem; opacity:0.95;">
+        Programación de Materias<br />
+        Horario Semanal
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="filters">
+        <label for="cuatriFilter">Filtrar por cuatrimestre:</label>
+        <select id="cuatriFilter">
+          <option value="ALL">Todos los cuatrimestres</option>
+          <option value="1">1.er Cuatrimestre</option>
+          <option value="4">4.º Cuatrimestre</option>
+        </select>
+      </div>
+      <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="scheduleTable">
+        <thead>
+          <tr>
+            <th class="time-col">Hora</th>
+            <th>Lunes</th>
+            <th>Martes</th>
+            <th>Miércoles</th>
+            <th>Jueves</th>
+            <th>Viernes</th>
+            <th>Sábado</th>
+            <th>Domingo</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+    </div>
+
+    <footer>
+      Nota: Datos extraídos del documento de programación de Bioanálisis (Enero/Abril 2027). El 5.º cuatrimestre figura sin asignaturas programadas en el archivo.
+    </footer>
+  </div>
+
+  <script>
+    const CLASSES = [
+      { cuatri: "1", dia: "Viernes", hora: "6/9", asignatura: "Int. a la Filosofía",         profesor: "Ramón Piña",            nota: "1.er Cuat. · Pensum Nuevo" },
+      { cuatri: "1", dia: "Jueves",  hora: "2/5", asignatura: "Int. a las Ciencias Sociales", profesor: "Agustina Geraldo Cuello", nota: "1.er Cuat. · Pensum Nuevo" },
+      { cuatri: "1", dia: "Martes",  hora: "3/6", asignatura: "Int. a la Psicología",         profesor: "Yovanna Montero",         nota: "1.er Cuat. · Pensum Nuevo" },
+      { cuatri: "4", dia: "Jueves",  hora: "5/8", asignatura: "Informática",                  profesor: "Bolívar Ramírez",         nota: "4.º Cuat. · Pensum Nuevo" }
+    ];
+
+    const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+    const SLOTS = ["2/5", "3/6", "5/8", "6/9"];
+
+    const tbody = document.getElementById("scheduleBody");
+    const filterSelect = document.getElementById("cuatriFilter");
+
+    function render() {
+      const selected = filterSelect.value;
+      const filtered = selected === "ALL" ? CLASSES : CLASSES.filter(c => c.cuatri === selected);
+
+      tbody.innerHTML = "";
+
+      for (const slot of SLOTS) {
+        const tr = document.createElement("tr");
+
+        const th = document.createElement("th");
+        th.className = "time-slot";
+        th.textContent = slot;
+        tr.appendChild(th);
+
+        for (const day of DAYS) {
+          const td = document.createElement("td");
+          const matches = filtered.filter(c => c.dia === day && c.hora === slot);
+
+          if (matches.length === 0) {
+            td.innerHTML = '<div class="empty">—</div>';
+          } else {
+            for (const item of matches) {
+              const card = document.createElement("div");
+              card.className = "card";
+              card.innerHTML = `
+                <div class="subject">${item.asignatura}</div>
+                <div class="meta"><strong>Profesor:</strong> ${item.profesor}</div>
+                <div class="meta"><strong>Día:</strong> ${item.dia} &bull; <strong>Hora:</strong> ${item.hora}</div>
+                <span class="badge">${item.nota}</span>
+              `;
+              td.appendChild(card);
+            }
+          }
+
+          tr.appendChild(td);
+        }
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    filterSelect.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

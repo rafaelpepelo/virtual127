@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIVERSIDAD TECNOLOGICA DEL SUR — Horario General Consolidado</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --border: #cbd5e1;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.28rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+
+    .controls {
+      padding: 16px 28px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    select, input, button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+
+    input { min-width: 220px; }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--primary-dark); }
+
+    .summary-bar {
+      padding: 12px 28px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .summary-bar strong { color: var(--primary-dark); }
+
+    .table-wrap {
+      padding: 20px 28px 28px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1080px;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      vertical-align: top;
+      padding: 10px;
+    }
+
+    thead th {
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: center;
+      padding: 12px 8px;
+    }
+
+    thead th.time-col {
+      width: 110px;
+      background: var(--primary-dark);
+    }
+
+    tbody th.time-slot {
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      text-align: center;
+      vertical-align: middle;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 0.81rem;
+      line-height: 1.35;
+    }
+
+    .card:last-child { margin-bottom: 0; }
+
+    .card .career-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+
+    .card .subject {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .card .meta {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-size: 0.69rem;
+      font-weight: 600;
+    }
+
+    .badge.warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .empty {
+      color: #cbd5e1;
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 12px 0;
+    }
+
+    footer {
+      padding: 0 28px 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      .controls { display: none; }
+      .container { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>UNIVERSIDAD TECNOLOGICA DEL SUR</h1>
+        <p>DEPARTAMENTO DE CLASES VIRTUALES &bull; CUATRIMESTRE ENERO-ABRIL 2027 HORARIO GENERAL CONSOLIDADO</p>
+      </div>
+      <div style="text-align:right; font-size:0.85rem; opacity:0.95;">
+        Programación de Materias<br />
+        Todas las Carreras Cargadas
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="filters">
+        <label for="careerFilter">Carrera:</label>
+        <select id="careerFilter">
+          <option value="ALL">Todas las carreras</option>
+        </select>
+
+        <label for="teacherFilter">Profesor:</label>
+        <select id="teacherFilter">
+          <option value="ALL">Todos los profesores</option>
+        </select>
+
+        <input id="searchInput" type="search" placeholder="Buscar asignatura, carrera o profesor..." />
+      </div>
+      <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+
+    <div class="summary-bar">
+      <span>Mostrando <strong id="visibleClasses">0</strong> clases</span>
+      <span>Carreras visibles: <strong id="visibleCareers">0</strong></span>
+      <span>Profesores visibles: <strong id="visibleTeachers">0</strong></span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="scheduleTable">
+        <thead>
+          <tr>
+            <th class="time-col">Hora</th>
+            <th>Lunes</th>
+            <th>Martes</th>
+            <th>Miércoles</th>
+            <th>Jueves</th>
+            <th>Viernes</th>
+            <th>Sábado</th>
+            <th>Domingo</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+    </div>
+
+    <footer>
+      Nota: Horario consolidado a partir de los archivos HTML cargados (Agronomía, Bioanálisis, Contabilidad, Enfermería, Informática, Ingeniería en Ciberseguridad, Psicología Educativa y Psicología General).
+    </footer>
+  </div>
+
+  <script>
+    const CLASSES = [
+      // Agronomía
+      { carrera: "Agronomía", dia: "Domingo", hora: "12-3PM", asignatura: "Introducción a la Informática", profesor: "Bolívar Ramírez", nota: "1.er Cuat." },
+      { carrera: "Agronomía", dia: "Martes",  hora: "8/10",   asignatura: "Fitogenética",                  profesor: "Manuel Rosado",   nota: "7.º Cuat." },
+      { carrera: "Agronomía", dia: "Martes",  hora: "10/12",  asignatura: "Laboratorio de Fitogenética",   profesor: "Manuel Rosado",   nota: "7.º Cuat." },
+
+      // Bioanálisis
+      { carrera: "Bioanálisis", dia: "Viernes", hora: "6/9", asignatura: "Int. a la Filosofía",         profesor: "Ramón Piña",            nota: "1.er Cuat. · Pensum Nuevo" },
+      { carrera: "Bioanálisis", dia: "Jueves",  hora: "2/5", asignatura: "Int. a las Ciencias Sociales", profesor: "Agustina Geraldo Cuello", nota: "1.er Cuat. · Pensum Nuevo" },
+      { carrera: "Bioanálisis", dia: "Martes",  hora: "3/6", asignatura: "Int. a la Psicología",         profesor: "Yovanna Montero",         nota: "1.er Cuat. · Pensum Nuevo" },
+      { carrera: "Bioanálisis", dia: "Jueves",  hora: "5/8", asignatura: "Informática",                  profesor: "Bolívar Ramírez",         nota: "4.º Cuat. · Pensum Nuevo" },
+
+      // Contabilidad
+      { carrera: "Contabilidad", dia: "Sábado", hora: "2/5",  asignatura: "Administración de empresas I",  profesor: "Luz Maria de la Rosa", nota: "3.er Cuat." },
+      { carrera: "Contabilidad", dia: "Sábado", hora: "11/2", asignatura: "Administración de Empresas II", profesor: "Luz Maria de la Rosa", nota: "5.º Cuat." },
+
+      // Enfermería
+      { carrera: "Enfermería", dia: "Viernes",   hora: "11/1", asignatura: "Int. a la Filosofía",                         profesor: "Ramón Piña",            nota: "2 A · Plan 2 y 3" },
+      { carrera: "Enfermería", dia: "Jueves",    hora: "10/1", asignatura: "Int. a la Filosofía",                         profesor: "Ramón Piña",            nota: "2 B · Plan 3" },
+      { carrera: "Enfermería", dia: "Miércoles", hora: "6/9",  asignatura: "Antropología Social y Cultural",              profesor: "Ramón Piña",            nota: "5-A · Plan 3" },
+      { carrera: "Enfermería", dia: "Martes",    hora: "5/8",  asignatura: "Epidemiología General",                       profesor: "Nahomi Del Rosario (Dra.)", nota: "6-A · Plan 3" },
+      { carrera: "Enfermería", dia: "Miércoles", hora: "2/5",  asignatura: "Enfermería Materno Perinatal",                profesor: "Nahomi Del Rosario (Dra.)", nota: "6-A · Plan 3" },
+      { carrera: "Enfermería", dia: "Martes",    hora: "2/5",  asignatura: "Sexualidad y Salud Reproductiva",             profesor: "Nahomi Del Rosario (Dra.)", nota: "6-B · Plan 2 y 3" },
+      { carrera: "Enfermería", dia: "Sábado",    hora: "2/5",  asignatura: "Enfermería Comunitaria, Atención Madre-Niño", profesor: "Nahomi Del Rosario (Dra.)", nota: "8-A · Plan Tres" },
+      { carrera: "Enfermería", dia: "Jueves",    hora: "2/5",  asignatura: "Enfermería en Salud Familiar y Comunitaria 2",profesor: "Nahomi Del Rosario (Dra.)", nota: "Plan Nuevo" },
+      { carrera: "Enfermería", dia: "Miércoles", hora: "6/9",  asignatura: "Antropología Soc y Aplicada",                 profesor: "Ramon Escalante",       nota: "Plan Viejo" },
+
+      // Informática
+      { carrera: "Informática", dia: "Sábado",    hora: "2/5",  asignatura: "Administración de Empresas I",                               profesor: "Luz Maria de la Rosa",          nota: "3.er Cuat." },
+      { carrera: "Informática", dia: "Martes",    hora: "8/12", asignatura: "Física General",                                             profesor: "Yudy Garrido",                  nota: "6.º Cuat." },
+      { carrera: "Informática", dia: "Lunes",     hora: "6/9",  asignatura: "Control de Calidad",                                         profesor: "Ricardo Montilla",              nota: "6.º Cuat." },
+      { carrera: "Informática", dia: "Jueves",    hora: "3/6",  asignatura: "Met. de la Inv. Cient. II",                                  profesor: "Odalis del Jesus Aria Batista", nota: "6.º Cuat. · C-205" },
+      { carrera: "Informática", dia: "Miércoles", hora: "8/11", asignatura: "Organización y Administración de Sistema de Información",    profesor: "Mercedes Perez",                nota: "8.º Cuat." },
+      { carrera: "Informática", dia: "Miércoles", hora: "6/9",  asignatura: "Sistema Operativo II (y viejo)",                             profesor: "Juan Luis Ramirez",             nota: "9.º Cuat." },
+      { carrera: "Informática", dia: "Miércoles", hora: "6/9",  asignatura: "Legislación Informática",                                    profesor: "Casandra Rocha",                nota: "10.º Cuat." },
+      { carrera: "Informática", dia: "Domingo",   hora: "8/11", asignatura: "Inteligencia Artificial",                                    profesor: "Cristian Estrada",              nota: "10.º Cuat." },
+      { carrera: "Informática", dia: "Miércoles", hora: "6/9",  asignatura: "Simulación",                                                 profesor: "Yetsenia de la Rosa",           nota: "11.º Cuat." },
+      { carrera: "Informática", dia: "Domingo",   hora: "11/2", asignatura: "Auditoría Informática",                                      profesor: "Sin asignar",                   nota: "11.º Cuat." },
+      { carrera: "Informática", dia: "Jueves",    hora: "5/9",  asignatura: "Diseño Gráfico",                                             profesor: "Cristian Estrada",              nota: "12.º Cuat." },
+
+      // Ingeniería en Ciberseguridad
+      { carrera: "Ingeniería en Ciberseguridad", dia: "Domingo", hora: "11/3",     asignatura: "Técnica de Programación",              profesor: "Rafael Monserrate",           nota: "2.º Cuat." },
+      { carrera: "Ingeniería en Ciberseguridad", dia: "Domingo", hora: "Sin hora", asignatura: "Fundamento Social y Dominicana",       profesor: "Ruth Dotel",                  nota: "2.º Cuat. · Sin hora" },
+      { carrera: "Ingeniería en Ciberseguridad", dia: "Sábado",  hora: "2/5",      asignatura: "Ciudadanía Digital y Ética de las TICs",profesor: "Teudy Xavier Soriano Flores", nota: "3.er Cuat." },
+      { carrera: "Ingeniería en Ciberseguridad", dia: "Sábado",  hora: "5/8",      asignatura: "Introducción a la Informática",         profesor: "Rafael Monserrate",           nota: "3.er Cuat." },
+      { carrera: "Ingeniería en Ciberseguridad", dia: "Domingo", hora: "11/3",     asignatura: "Introducción a las Ciencias Sociales",  profesor: "Ruth Dotel",                  nota: "3.er Cuat." },
+      { carrera: "Ingeniería en Ciberseguridad", dia: "Domingo", hora: "3/6",      asignatura: "Fundamentos de Ciberseguridad",         profesor: "Teudy Xavier Soriano Flores", nota: "4.º Cuat." },
+      { carrera: "Ingeniería en Ciberseguridad", dia: "Domingo", hora: "11/3",     asignatura: "Introducción a las Ciencias Sociales",  profesor: "Ruth Dotel",                  nota: "4.º Cuat." },
+      { carrera: "Ingeniería en Ciberseguridad", dia: "Domingo", hora: "3/6",      asignatura: "Base de Datos I",                       profesor: "Teudy Xavier Soriano Flores", nota: "5.º/6.º Cuat." },
+      { carrera: "Ingeniería en Ciberseguridad", dia: "Domingo", hora: "8/11",     asignatura: "Introducción a la Economía",            profesor: "Sin asignar",                 nota: "5.º/6.º Cuat." },
+      { carrera: "Ingeniería en Ciberseguridad", dia: "Domingo", hora: "11/3",     asignatura: "Inglés Técnico III",                    profesor: "Winder Vargas",               nota: "5.º/6.º Cuat." },
+
+      // Psicología Educativa
+      { carrera: "Psicología Educativa", dia: "Jueves",    hora: "5/8",  asignatura: "Psicometría II",                                               profesor: "Wendy de la Cruz", nota: "Cuat. 5" },
+      { carrera: "Psicología Educativa", dia: "Miércoles", hora: "2/5",  asignatura: "Seminario de desarrollo Humano desde una Perspectiva de Genero", profesor: "Raquel Duran",     nota: "Cuat. 7" },
+      { carrera: "Psicología Educativa", dia: "Miércoles", hora: "5/8",  asignatura: "Psicología y Familia",                                         profesor: "Yovanna Montero",  nota: "Cuat. 7" },
+      { carrera: "Psicología Educativa", dia: "Lunes",     hora: "5/8",  asignatura: "Psicofarmacología",                                            profesor: "Yovanna Montero",  nota: "Cuat. 7" },
+      { carrera: "Psicología Educativa", dia: "Viernes",   hora: "5/8",  asignatura: "Psicología Educativa II",                                      profesor: "Virginia Pérez",   nota: "Cuat. 7" },
+      { carrera: "Psicología Educativa", dia: "Miércoles", hora: "5/8",  asignatura: "Evaluación Psicológica Del Escolar",                           profesor: "Raquel Duran",     nota: "Cuat. 8" },
+      { carrera: "Psicología Educativa", dia: "Domingo",   hora: "8/11", asignatura: "Trastorno De Desarrollo Y Dificultades De Aprendizaje",          profesor: "Alcidin Beltré",   nota: "Cuat. 9" },
+      { carrera: "Psicología Educativa", dia: "Jueves",    hora: "5/8",  asignatura: "Evaluación E Intervención Psicoeducativa",                     profesor: "Raquel Duran",     nota: "Cuat. 9" },
+      { carrera: "Psicología Educativa", dia: "Domingo",   hora: "11/2", asignatura: "Terapia De Aprendizaje",                                       profesor: "Alcidin Beltré",   nota: "Cuat. 9" },
+      { carrera: "Psicología Educativa", dia: "Miércoles", hora: "7/10", asignatura: "Comportamiento Organizacional (OPTATIVA)",                     profesor: "Rafaela Andújar",  nota: "Cuat. 10" },
+      { carrera: "Psicología Educativa", dia: "Miércoles", hora: "5/8",  asignatura: "Tec. De Terapia de Aprendizaje",                               profesor: "Alcidin Beltré",   nota: "Cuat. 11" },
+
+      // Psicología General
+      { carrera: "Psicología General", dia: "Jueves",    hora: "2/5",  asignatura: "Int. a la Informática",                 profesor: "Wilkin Ramirez",   nota: "Cuat. 1" },
+      { carrera: "Psicología General", dia: "Sábado",    hora: "2/5",  asignatura: "Int. a la Informática",                 profesor: "Ricardo Montilla", nota: "Cuat. 2" },
+      { carrera: "Psicología General", dia: "Sábado",    hora: "8/11", asignatura: "Estadística Descriptiva",               profesor: "Anica Encarnación",nota: "Cuat. 3" },
+      { carrera: "Psicología General", dia: "Sábado",    hora: "2/5",  asignatura: "Psicometría II",                        profesor: "Wendy de la Cruz", nota: "Cuat. 6 · ojo" },
+      { carrera: "Psicología General", dia: "Martes",    hora: "5/8",  asignatura: "Psicometría I",                         profesor: "Wendy de la Cruz", nota: "Cuat. 8" },
+      { carrera: "Psicología General", dia: "Martes",    hora: "2/5",  asignatura: "Psicometría I",                         profesor: "Wendy de la Cruz", nota: "Cuat. 8" },
+      { carrera: "Psicología General", dia: "Lunes",     hora: "5/8",  asignatura: "Psicodiagnóstico",                      profesor: "Wendy de la Cruz", nota: "Cuat. 10" },
+      { carrera: "Psicología General", dia: "Martes",    hora: "5/8",  asignatura: "Técnica y Terapia de Aprendizaje",        profesor: "Virginia Pérez",   nota: "Cuat. 11" },
+      { carrera: "Psicología General", dia: "Sábado",    hora: "8/11", asignatura: "Psicología del Consumidor",             profesor: "Manuela Vilchez",  nota: "Cuat. 12" },
+      { carrera: "Psicología General", dia: "Miércoles", hora: "7/10", asignatura: "Comportamiento Organizacional",         profesor: "Rafaela Andújar",  nota: "Cuat. 12" },
+      { carrera: "Psicología General", dia: "Viernes",   hora: "2/5",  asignatura: "Informática Aplicada a la Psicología",  profesor: "Sin asignar",      nota: "Sin cuat." },
+      { carrera: "Psicología General", dia: "Miércoles", hora: "5/8",  asignatura: "Tec. de Terapia de Aprendizaje",        profesor: "Alcidin Beltré",   nota: "Sin cuat." }
+    ];
+
+    const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+    const SLOTS = ["2/5", "3/6", "5/8", "5/9", "6/9", "7/10", "8/10", "8/11", "8/12", "10/1", "10/12", "11/1", "11/2", "11/3", "12-3PM", "Sin hora"];
+
+    const careerFilter = document.getElementById("careerFilter");
+    const teacherFilter = document.getElementById("teacherFilter");
+    const searchInput = document.getElementById("searchInput");
+    const tbody = document.getElementById("scheduleBody");
+
+    const careers = [...new Set(CLASSES.map(c => c.carrera))].sort();
+    for (const c of careers) {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      careerFilter.appendChild(opt);
+    }
+
+    const teachers = [...new Set(CLASSES.map(c => c.profesor).filter(p => p !== "Sin asignar"))].sort();
+    for (const t of teachers) {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      teacherFilter.appendChild(opt);
+    }
+    const unassignedOpt = document.createElement("option");
+    unassignedOpt.value = "Sin asignar";
+    unassignedOpt.textContent = "Sin asignar";
+    teacherFilter.appendChild(unassignedOpt);
+
+    function render() {
+      const selectedCareer = careerFilter.value;
+      const selectedTeacher = teacherFilter.value;
+      const q = searchInput.value.trim().toLowerCase();
+
+      const filtered = CLASSES.filter(item => {
+        const matchCareer = selectedCareer === "ALL" || item.carrera === selectedCareer;
+        const matchTeacher = selectedTeacher === "ALL" || item.profesor === selectedTeacher;
+        const matchQuery = !q ||
+          item.carrera.toLowerCase().includes(q) ||
+          item.asignatura.toLowerCase().includes(q) ||
+          item.profesor.toLowerCase().includes(q) ||
+          item.nota.toLowerCase().includes(q);
+        return matchCareer && matchTeacher && matchQuery;
+      });
+
+      document.getElementById("visibleClasses").textContent = filtered.length;
+      document.getElementById("visibleCareers").textContent = new Set(filtered.map(i => i.carrera)).size;
+      document.getElementById("visibleTeachers").textContent = new Set(filtered.map(i => i.profesor).filter(p => p !== "Sin asignar")).size;
+
+      tbody.innerHTML = "";
+
+      for (const slot of SLOTS) {
+        const slotMatches = filtered.filter(c => c.hora === slot);
+        if (slotMatches.length === 0 && (selectedCareer !== "ALL" || selectedTeacher !== "ALL" || q)) {
+          continue;
+        }
+
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.className = "time-slot";
+        th.textContent = slot;
+        tr.appendChild(th);
+
+        for (const day of DAYS) {
+          const td = document.createElement("td");
+          const matches = slotMatches.filter(c => c.dia === day);
+
+          if (matches.length === 0) {
+            td.innerHTML = '<div class="empty">—</div>';
+          } else {
+            for (const item of matches) {
+              const card = document.createElement("div");
+              card.className = "card";
+              const warnClass = item.profesor === "Sin asignar" || item.hora === "Sin hora" || item.nota.includes("ojo") ? " warn" : "";
+              card.innerHTML = `
+                <div class="career-tag">${item.carrera}</div>
+                <div class="subject">${item.asignatura}</div>
+                <div class="meta"><strong>Profesor:</strong> ${item.profesor}</div>
+                <div class="meta"><strong>Día:</strong> ${item.dia} &bull; <strong>Hora:</strong> ${item.hora}</div>
+                <span class="badge${warnClass}">${item.nota}</span>
+              `;
+              td.appendChild(card);
+            }
+          }
+          tr.appendChild(td);
+        }
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    careerFilter.addEventListener("change", render);
+    teacherFilter.addEventListener("change", render);
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

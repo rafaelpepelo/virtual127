@@ -1,0 +1,543 @@
+<!-- ... existing code ... -->
+      .no-print {
+        display: none !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .table-wrapper {
+        overflow: visible !important;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      th, td {
+        padding: 4px 5px !important;
+        border: 1px solid #cbd5e1 !important;
+        font-size: 8.5px !important;
+        line-height: 1.2 !important;
+      }
+      thead {
+        display: table-header-group;
+      }
+      tr {
+        break-inside: avoid;
+      }
+      .dia-atenuado {
+        opacity: 1 !important;
+      }
+    }
+    /* Resaltado / enfoque al filtrar por día */
+    .dia-activo-header {
+      background-color: #dbeafe !important;
+      color: #1e3a8a !important;
+      box-shadow: inset 0 -3px 0 #2563eb;
+    }
+    .dia-activo-cell {
+      background-color: #eff6ff !important;
+    }
+    .dia-atenuado {
+      opacity: 0.35;
+    }
+    /* Listbox accesible */
+    [role="listbox"]:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<!-- ... existing code ... -->
+    <!-- Barra superior con Listbox de filtrado (Mostrar todos / Por profesor / Por día / Por carrera) -->
+    <section aria-label="Selector de filtrado" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm mb-6 no-print">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Listbox principal de criterio -->
+        <div class="lg:col-span-5">
+          <span id="labelCriterio" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+            Filtrar horario por
+          </span>
+          <div
+            id="listboxCriterio"
+            role="listbox"
+            aria-labelledby="labelCriterio"
+            tabindex="0"
+            class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1.5 p-1.5 rounded-xl bg-slate-100 border border-slate-200"
+          >
+            <div
+              role="option"
+              data-criterio="todos"
+              aria-selected="true"
+              class="opcion-criterio px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-center cursor-pointer transition bg-blue-600 text-white shadow-sm"
+            >
+              Mostrar todos
+            </div>
+            <div
+              role="option"
+              data-criterio="profesor"
+              aria-selected="false"
+              class="opcion-criterio px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-center cursor-pointer transition text-slate-700 hover:bg-white"
+            >
+              Por profesor
+            </div>
+            <div
+              role="option"
+              data-criterio="dia"
+              aria-selected="false"
+              class="opcion-criterio px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-center cursor-pointer transition text-slate-700 hover:bg-white"
+            >
+              Por día
+            </div>
+            <div
+              role="option"
+              data-criterio="carrera"
+              aria-selected="false"
+              class="opcion-criterio px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-center cursor-pointer transition text-slate-700 hover:bg-white"
+            >
+              Por carrera
+            </div>
+          </div>
+        </div>
+
+        <!-- Segundo selector dinámico (aparece al elegir Profesor, Día o Carrera) -->
+        <div id="contenedorValorFiltro" class="lg:col-span-5 hidden">
+          <label id="labelValorFiltro" for="selectValorFiltro" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+            Seleccionar valor
+          </label>
+          <select
+            id="selectValorFiltro"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition"
+          ></select>
+        </div>
+
+        <!-- Acciones rápidas -->
+        <div id="contenedorAccionesFiltro" class="lg:col-span-2 flex flex-col gap-2 lg:mt-6">
+          <button
+            id="btnMostrarTodos"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-4 py-2.5 text-sm font-semibold transition cursor-pointer"
+          >
+            Mostrar todos
+          </button>
+        </div>
+      </div>
+
+      <!-- Mensaje de estado / feedback (sin alert) -->
+      <div id="estadoFiltros" class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <span id="textoEstado">Mostrando todos los registros.</span>
+        <span id="mensajeCopia" class="text-emerald-700 font-medium hidden">CSV descargado correctamente.</span>
+      </div>
+    </section>
+
+    <!-- Tabla matricial: Asignaturas en filas, Días de la semana en columnas (SIN Cuatrimestre) -->
+    <section aria-label="Tabla matricial de asignaturas virtuales" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm print-shadow-none overflow-hidden">
+      <div class="table-wrapper overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-left">
+          <thead class="bg-slate-100/90 text-slate-700">
+            <tr>
+              <th scope="col" class="px-3.5 py-3 text-xs font-bold uppercase tracking-wider sticky left-0 bg-slate-100 z-10 min-w-[240px]">
+                Asignatura
+              </th>
+              <th scope="col" data-dia-col="Lunes" class="px-3 py-3 text-xs font-bold uppercase tracking-wider min-w-[145px]">Lunes</th>
+              <th scope="col" data-dia-col="Martes" class="px-3 py-3 text-xs font-bold uppercase tracking-wider min-w-[145px]">Martes</th>
+              <th scope="col" data-dia-col="Miércoles" class="px-3 py-3 text-xs font-bold uppercase tracking-wider min-w-[145px]">Miércoles</th>
+              <th scope="col" data-dia-col="Jueves" class="px-3 py-3 text-xs font-bold uppercase tracking-wider min-w-[145px]">Jueves</th>
+              <th scope="col" data-dia-col="Viernes" class="px-3 py-3 text-xs font-bold uppercase tracking-wider min-w-[145px]">Viernes</th>
+              <th scope="col" data-dia-col="Sábado" class="px-3 py-3 text-xs font-bold uppercase tracking-wider min-w-[145px]">Sábado</th>
+              <th scope="col" data-dia-col="Domingo" class="px-3 py-3 text-xs font-bold uppercase tracking-wider min-w-[145px]">Domingo</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTabla" class="divide-y divide-slate-200 text-xs sm:text-sm text-slate-800"></tbody>
+        </table>
+      </div>
+
+      <!-- Estado vacío -->
+      <div id="estadoVacio" class="hidden py-12 px-6 text-center">
+        <p class="text-base font-semibold text-slate-800">No se encontraron asignaturas con el filtro seleccionado</p>
+        <p class="mt-1 text-sm text-slate-500">Elige otro valor o haz clic en "Mostrar todos".</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DIAS_SEMANA = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+
+    /**
+     * Base de datos consolidada de 62 registros de asignaturas virtuales
+     * provenientes de las 8 programaciones del cuatrimestre Enero-Abril 2027.
+     */
+    const ASIGNATURAS = [
+<!-- ... existing code ... -->
+    const listboxCriterio = document.getElementById('listboxCriterio');
+    const opcionesCriterio = Array.from(document.querySelectorAll('.opcion-criterio'));
+    const contenedorValorFiltro = document.getElementById('contenedorValorFiltro');
+    const labelValorFiltro = document.getElementById('labelValorFiltro');
+    const selectValorFiltro = document.getElementById('selectValorFiltro');
+    const btnMostrarTodos = document.getElementById('btnMostrarTodos');
+    const btnPrint = document.getElementById('btnPrint');
+    const btnCsv = document.getElementById('btnCsv');
+    const cuerpoTabla = document.getElementById('cuerpoTabla');
+    const estadoVacio = document.getElementById('estadoVacio');
+    const textoEstado = document.getElementById('textoEstado');
+    const mensajeCopia = document.getElementById('mensajeCopia');
+    const headersDia = Array.from(document.querySelectorAll('thead th[data-dia-col]'));
+
+    const kpiAsignaturas = document.getElementById('kpiAsignaturas');
+    const kpiTotalBase = document.getElementById('kpiTotalBase');
+    const kpiCreditos = document.getElementById('kpiCreditos');
+    const kpiProfesores = document.getElementById('kpiProfesores');
+    const kpiDias = document.getElementById('kpiDias');
+
+    let criterioActual = 'todos'; // 'todos' | 'profesor' | 'dia' | 'carrera'
+    let registrosFiltrados = [...ASIGNATURAS];
+
+    function obtenerProfesoresUnicos() {
+      const mapa = new Map();
+      ASIGNATURAS.forEach((item) => {
+        const key = normalizar(item.profesor);
+        if (key && key !== 'sin asignar' && !mapa.has(key)) {
+          mapa.set(key, item.profesor.trim());
+        }
+      });
+      return Array.from(mapa.values()).sort((a, b) =>
+        a.localeCompare(b, 'es', { sensitivity: 'base' })
+      );
+    }
+
+    function obtenerCarrerasUnicas() {
+      const set = new Set(ASIGNATURAS.map((item) => item.carrera).filter(Boolean));
+      return Array.from(set).sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
+    }
+
+    function actualizarUIListbox() {
+      opcionesCriterio.forEach((op) => {
+        const activo = op.dataset.criterio === criterioActual;
+        op.setAttribute('aria-selected', String(activo));
+        op.className = activo
+          ? 'opcion-criterio px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-center cursor-pointer transition bg-blue-600 text-white shadow-sm'
+          : 'opcion-criterio px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-center cursor-pointer transition text-slate-700 hover:bg-white';
+      });
+    }
+
+    function configurarSegundoSelector() {
+      selectValorFiltro.innerHTML = '';
+
+      if (criterioActual === 'todos') {
+        contenedorValorFiltro.classList.add('hidden');
+        return;
+      }
+
+      contenedorValorFiltro.classList.remove('hidden');
+
+      if (criterioActual === 'profesor') {
+        labelValorFiltro.textContent = 'Seleccionar profesor';
+        const profs = obtenerProfesoresUnicos();
+        profs.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p;
+          opt.textContent = p;
+          selectValorFiltro.appendChild(opt);
+        });
+        const optSin = document.createElement('option');
+        optSin.value = 'Sin asignar';
+        optSin.textContent = 'Sin asignar';
+        selectValorFiltro.appendChild(optSin);
+      } else if (criterioActual === 'dia') {
+        labelValorFiltro.textContent = 'Seleccionar día de la semana';
+        DIAS_SEMANA.forEach((d) => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          selectValorFiltro.appendChild(opt);
+        });
+        const optSinHora = document.createElement('option');
+        optSinHora.value = 'Sin hora';
+        optSinHora.textContent = 'Sin hora';
+        selectValorFiltro.appendChild(optSinHora);
+      } else if (criterioActual === 'carrera') {
+        labelValorFiltro.textContent = 'Seleccionar carrera';
+        obtenerCarrerasUnicas().forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          selectValorFiltro.appendChild(opt);
+        });
+      }
+    }
+
+    function seleccionarCriterio(nuevoCriterio) {
+      criterioActual = nuevoCriterio;
+      actualizarUIListbox();
+      configurarSegundoSelector();
+      aplicarFiltros();
+    }
+
+    function resaltarColumnasDia() {
+      const diaEnfocado = criterioActual === 'dia' ? selectValorFiltro.value : null;
+      headersDia.forEach((th) => {
+        const dia = th.dataset.diaCol;
+        th.classList.remove('dia-activo-header', 'dia-atenuado');
+        if (diaEnfocado && DIAS_SEMANA.includes(diaEnfocado)) {
+          if (dia === diaEnfocado) {
+            th.classList.add('dia-activo-header');
+          } else {
+            th.classList.add('dia-atenuado');
+          }
+        }
+      });
+    }
+
+    function aplicarFiltros() {
+      try {
+        const valor = selectValorFiltro.value;
+
+        if (criterioActual === 'todos') {
+          registrosFiltrados = [...ASIGNATURAS];
+        } else if (criterioActual === 'profesor') {
+          if (normalizar(valor) === 'sin asignar') {
+            registrosFiltrados = ASIGNATURAS.filter((item) => normalizar(item.profesor) === 'sin asignar');
+          } else {
+            registrosFiltrados = ASIGNATURAS.filter(
+              (item) => normalizar(item.profesor) === normalizar(valor)
+            );
+          }
+        } else if (criterioActual === 'dia') {
+          registrosFiltrados = ASIGNATURAS.filter((item) => item.dia === valor);
+        } else if (criterioActual === 'carrera') {
+          registrosFiltrados = ASIGNATURAS.filter((item) => item.carrera === valor);
+        }
+
+        resaltarColumnasDia();
+        renderizarMatriz(registrosFiltrados);
+        actualizarKPIs(registrosFiltrados);
+        actualizarEstado(registrosFiltrados, valor);
+      } catch (err) {
+        textoEstado.textContent = 'Ocurrió un error al aplicar el filtro.';
+      }
+    }
+
+    /**
+     * Agrupa registros por asignatura (código + nombre + carrera) para construir
+     * la grilla matricial: filas = asignaturas, columnas = días de la semana.
+     */
+    function renderizarMatriz(lista) {
+      if (!lista.length) {
+        cuerpoTabla.innerHTML = '';
+        estadoVacio.classList.remove('hidden');
+        return;
+      }
+
+      estadoVacio.classList.add('hidden');
+      const diaEnfocado = criterioActual === 'dia' ? selectValorFiltro.value : null;
+
+      const grupos = new Map();
+      lista.forEach((item) => {
+        const clave = `${item.codigo}||${item.asignatura}||${item.carrera}`;
+        if (!grupos.has(clave)) {
+          grupos.set(clave, {
+            codigo: item.codigo,
+            asignatura: item.asignatura,
+            carrera: item.carrera,
+            porDia: Object.fromEntries(DIAS_SEMANA.map((d) => [d, []])),
+            sinHora: []
+          });
+        }
+        const grupo = grupos.get(clave);
+        if (DIAS_SEMANA.includes(item.dia)) {
+          grupo.porDia[item.dia].push(item);
+        } else {
+          grupo.sinHora.push(item);
+        }
+      });
+
+      const filasHtml = Array.from(grupos.values()).map((g) => {
+        const notaSinHora = g.sinHora.length
+          ? g.sinHora
+              .map((sh) => {
+                const prof = normalizar(sh.profesor) === 'sin asignar' ? 'Sin asignar' : sh.profesor;
+                return `<div class="mt-1.5 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5">Sin hora · ${escapeHtml(prof)}</div>`;
+              })
+              .join('')
+          : '';
+
+        const celdasDia = DIAS_SEMANA.map((dia) => {
+          const sesiones = g.porDia[dia] || [];
+          const esActiva = diaEnfocado === dia;
+          const esAtenuada = diaEnfocado && DIAS_SEMANA.includes(diaEnfocado) && !esActiva;
+
+          const clasesCelda = [
+            'px-2.5 py-2 align-top border-l border-slate-100 transition',
+            esActiva ? 'dia-activo-cell' : '',
+            esAtenuada ? 'dia-atenuado' : ''
+          ]
+            .filter(Boolean)
+            .join(' ');
+
+          if (!sesiones.length) {
+            return `<td class="${clasesCelda} text-slate-300 text-center">—</td>`;
+          }
+
+          const contenidoSesiones = sesiones
+            .map((s) => {
+              const esSinAsignar = normalizar(s.profesor) === 'sin asignar';
+              const obsLower = normalizar(s.observaciones);
+              const tieneObsDiscreta =
+                obsLower.includes('aula') ||
+                obsLower.includes('virtaul') ||
+                normalizar(s.hora).includes('ojo');
+
+              const obsTexto = normalizar(s.hora).includes('ojo')
+                ? '2/5 ojo'
+                : obsLower.includes('aula')
+                  ? 'Aula C-205'
+                  : obsLower.includes('virtaul')
+                    ? 'Revisar aula'
+                    : '';
+
+              return `
+                <div class="rounded-lg bg-slate-50 border border-slate-200/80 p-1.5 ${sesiones.length > 1 ? 'mb-1.5 last:mb-0' : ''}">
+                  <div class="font-bold text-blue-900 text-xs">${escapeHtml(s.hora)}</div>
+                  <div class="text-[11px] ${esSinAsignar ? 'text-rose-700 font-semibold italic' : 'text-slate-700'} leading-tight mt-0.5">
+                    ${escapeHtml(s.profesor)}
+                  </div>
+                  ${obsTexto ? `<div class="text-[10px] text-amber-800 mt-0.5">${escapeHtml(obsTexto)}</div>` : ''}
+                </div>
+              `;
+            })
+            .join('');
+
+          return `<td class="${clasesCelda}">${contenidoSesiones}</td>`;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-slate-50/70 transition-colors">
+            <td class="px-3.5 py-2.5 align-top sticky left-0 bg-white z-10 border-r border-slate-200/80">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono text-[11px] font-semibold text-blue-800 bg-blue-50 px-1.5 py-0.5 rounded">${escapeHtml(g.codigo)}</span>
+                <span class="text-[11px] text-slate-500 truncate">${escapeHtml(g.carrera)}</span>
+              </div>
+              <div class="font-semibold text-slate-900 text-xs sm:text-sm mt-1 leading-snug">${escapeHtml(g.asignatura)}</div>
+              ${notaSinHora}
+            </td>
+            ${celdasDia}
+          </tr>
+        `;
+      });
+
+      cuerpoTabla.innerHTML = filasHtml.join('');
+    }
+
+    function actualizarKPIs(lista) {
+      kpiAsignaturas.textContent = lista.length;
+      kpiTotalBase.textContent = `de ${ASIGNATURAS.length} registros`;
+
+      const totalCreditos = lista.reduce((acc, item) => acc + (Number(item.creditos) || 0), 0);
+      kpiCreditos.textContent = totalCreditos;
+
+      const profesoresSet = new Set(
+        lista
+          .map((item) => normalizar(item.profesor))
+          .filter((p) => p && p !== 'sin asignar')
+      );
+      kpiProfesores.textContent = profesoresSet.size;
+
+      const diasSet = new Set(
+        lista
+          .map((item) => item.dia)
+          .filter((d) => DIAS_SEMANA.includes(d))
+      );
+      kpiDias.textContent = diasSet.size;
+    }
+
+    function actualizarEstado(lista, valor) {
+      if (criterioActual === 'todos') {
+        textoEstado.textContent = `Mostrando todos los registros (${lista.length} sesiones virtuales en grilla semanal).`;
+      } else {
+        const etiqueta =
+          criterioActual === 'profesor'
+            ? 'Profesor'
+            : criterioActual === 'dia'
+              ? 'Día'
+              : 'Carrera';
+        textoEstado.textContent = `Filtrado por ${etiqueta}: "${valor}" — ${lista.length} registro(s).`;
+      }
+    }
+
+    function mostrarTodos() {
+      seleccionarCriterio('todos');
+    }
+
+    function exportarCSV() {
+      try {
+        const headers = [
+          'Código',
+          'Asignatura',
+          'Carrera',
+          'Créditos',
+          'Día',
+          'Hora',
+          'Profesor',
+          'Observaciones'
+        ];
+        const filas = registrosFiltrados.map((item) => [
+          item.codigo,
+          item.asignatura,
+          item.carrera,
+          item.creditos,
+          item.dia,
+          item.hora,
+          item.profesor,
+          item.observaciones
+        ]);
+        const csv = [headers, ...filas]
+          .map((fila) =>
+            fila
+              .map((celda) => `"${String(celda ?? '').replace(/"/g, '""')}"`)
+              .join(',')
+          )
+          .join('\r\n');
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'horario-virtual-enero-abril-2027.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        mensajeCopia.classList.remove('hidden');
+        setTimeout(() => mensajeCopia.classList.add('hidden'), 2500);
+      } catch (err) {
+        textoEstado.textContent = 'No se pudo exportar el archivo CSV.';
+      }
+    }
+
+    // Eventos del listbox accesible (click y teclado)
+    opcionesCriterio.forEach((op) => {
+      op.addEventListener('click', () => seleccionarCriterio(op.dataset.criterio));
+    });
+
+    listboxCriterio.addEventListener('keydown', (e) => {
+      const orden = ['todos', 'profesor', 'dia', 'carrera'];
+      const idx = orden.indexOf(criterioActual);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        seleccionarCriterio(orden[(idx + 1) % orden.length]);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        seleccionarCriterio(orden[(idx - 1 + orden.length) % orden.length]);
+      }
+    });
+
+    selectValorFiltro.addEventListener('change', aplicarFiltros);
+    btnMostrarTodos.addEventListener('click', mostrarTodos);
+    btnPrint.addEventListener('click', () => window.print());
+    btnCsv.addEventListener('click', exportarCSV);
+
+    // Inicialización
+    configurarSegundoSelector();
+    aplicarFiltros();
+  </script>
+</body>
+</html>

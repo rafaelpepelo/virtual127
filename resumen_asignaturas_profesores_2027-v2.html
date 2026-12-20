@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIVERSIDAD TECNOLOGICA DEL SUR — Resumen de Asignaturas Virtuales y Profesores</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --border: #cbd5e1;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.28rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      opacity: 0.95;
+      text-transform: uppercase;
+    }
+
+    .content {
+      padding: 24px 28px 32px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .kpi .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi .value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .kpi .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .toolbar input, .toolbar select, .toolbar button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .toolbar input { min-width: 240px; }
+
+    .toolbar button {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover { background: var(--primary-dark); }
+
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .career-block {
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .career-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #dbeafe;
+      color: var(--primary-dark);
+    }
+
+    .pill.warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .teacher-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .teacher-item span {
+      color: var(--primary);
+      margin-right: 6px;
+      font-weight: 800;
+    }
+
+    .empty-msg {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 0 28px 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      .toolbar { display: none; }
+      .container { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>UNIVERSIDAD TECNOLOGICA DEL SUR</h1>
+        <p>DEPARTAMENTO DE CLASES VIRTUALES &bull; CUATRIMESTRE ENERO-ABRIL 2027</p>
+      </div>
+      <div style="text-align:right; font-size:0.85rem; opacity:0.95;">
+        Consolidado General<br />
+        Asignaturas Virtuales y Profesores
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="label">Total de Asignaturas Virtuales</div>
+          <div class="value" id="totalSubjects">62</div>
+          <div class="sub" id="subjectsSub">Registros programados en las 8 carreras</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Total de Profesores Únicos</div>
+          <div class="value" id="totalTeachers">28</div>
+          <div class="sub" id="teachersSub">Excluyendo 3 registros sin asignar</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Carreras Analizadas</div>
+          <div class="value" id="totalCareers">8</div>
+          <div class="sub">Programación Enero-Abril 2027</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <select id="careerFilter" aria-label="Filtrar por carrera">
+            <option value="ALL">Todas las carreras</option>
+          </select>
+          <select id="teacherFilter" aria-label="Filtrar por profesor">
+            <option value="ALL">Todos los profesores</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="Buscar asignatura o profesor..." />
+        </div>
+        <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+
+      <h2>Listado de Asignaturas Virtuales por Carrera</h2>
+      <div id="subjectsContainer"></div>
+
+      <h2>Listado de Profesores Únicos (<span id="teachersCountLabel">28</span>)</h2>
+      <div id="teachersContainer" class="teachers-grid"></div>
+    </div>
+
+    <footer>
+      Nota: Se consolidan variaciones de mayúsculas, tildes y título "Dra." para el conteo de profesores únicos.
+    </footer>
+  </div>
+
+  <script>
+    const DATA = [
+      {
+        carrera: "Agronomía",
+        items: [
+          { asignatura: "Introducción a la Informática", cuatri: "1.er Cuat.", profesor: "Bolívar Ramírez" },
+          { asignatura: "Fitogenética", cuatri: "7.º Cuat.", profesor: "Manuel Rosado" },
+          { asignatura: "Laboratorio de Fitogenética", cuatri: "7.º Cuat.", profesor: "Manuel Rosado" }
+        ]
+      },
+      {
+        carrera: "Bioanálisis",
+        items: [
+          { asignatura: "Int. a la Filosofía", cuatri: "1.er Cuat.", profesor: "Ramón Piña" },
+          { asignatura: "Int. a las Ciencias Sociales", cuatri: "1.er Cuat.", profesor: "Agustina Geraldo Cuello" },
+          { asignatura: "Int. a la Psicología", cuatri: "1.er Cuat.", profesor: "Yovanna Montero" },
+          { asignatura: "Informática", cuatri: "4.º Cuat.", profesor: "Bolívar Ramírez" }
+        ]
+      },
+      {
+        carrera: "Contabilidad",
+        items: [
+          { asignatura: "Administración de empresas I", cuatri: "3.er Cuat.", profesor: "Luz Maria de la Rosa" },
+          { asignatura: "Administración de Empresas II", cuatri: "5.º Cuat.", profesor: "Luz Maria de la Rosa" }
+        ]
+      },
+      {
+        carrera: "Enfermería",
+        items: [
+          { asignatura: "Int. a la Filosofía", cuatri: "2 A · Plan 2 y 3", profesor: "Ramón Piña" },
+          { asignatura: "Int. a la Filosofía", cuatri: "2 B · Plan 3", profesor: "Ramón Piña" },
+          { asignatura: "Antropología Social y Cultural", cuatri: "5-A · Plan 3", profesor: "Ramón Piña" },
+          { asignatura: "Epidemiología General", cuatri: "6-A · Plan 3", profesor: "Nahomi Del Rosario (Dra.)" },
+          { asignatura: "Enfermería Materno Perinatal", cuatri: "6-A · Plan 3", profesor: "Nahomi Del Rosario (Dra.)" },
+          { asignatura: "Sexualidad y Salud Reproductiva", cuatri: "6-B · Plan 2 y 3", profesor: "Nahomi Del Rosario (Dra.)" },
+          { asignatura: "Enfermería Comunitaria, Atención Madre-Niño", cuatri: "8-A · Plan Tres", profesor: "Nahomi Del Rosario (Dra.)" },
+          { asignatura: "Enfermería en Salud Familiar y Comunitaria 2", cuatri: "Plan Nuevo", profesor: "Nahomi Del Rosario (Dra.)" },
+          { asignatura: "Antropología Soc y Aplicada", cuatri: "Plan Viejo", profesor: "Ramon Escalante" }
+        ]
+      },
+      {
+        carrera: "Informática",
+        items: [
+          { asignatura: "Administración de Empresas I", cuatri: "3.er Cuat.", profesor: "Luz Maria de la Rosa" },
+          { asignatura: "Física General", cuatri: "6.º Cuat.", profesor: "Yudy Garrido" },
+          { asignatura: "Control de Calidad", cuatri: "6.º Cuat.", profesor: "Ricardo Montilla" },
+          { asignatura: "Met. de la Inv. Cient. II", cuatri: "6.º Cuat.", profesor: "Odalis del Jesus Aria Batista" },
+          { asignatura: "Organización y Administración de Sistema de Información", cuatri: "8.º Cuat.", profesor: "Mercedes Perez" },
+          { asignatura: "Sistema Operativo II (y viejo)", cuatri: "9.º Cuat.", profesor: "Juan Luis Ramirez" },
+          { asignatura: "Legislación Informática", cuatri: "10.º Cuat.", profesor: "Casandra Rocha" },
+          { asignatura: "Inteligencia Artificial", cuatri: "10.º Cuat.", profesor: "Cristian Estrada" },
+          { asignatura: "Simulación", cuatri: "11.º Cuat.", profesor: "Yetsenia de la Rosa" },
+          { asignatura: "Auditoría Informática", cuatri: "11.º Cuat.", profesor: "Sin asignar" },
+          { asignatura: "Diseño Gráfico", cuatri: "12.º Cuat.", profesor: "Cristian Estrada" }
+        ]
+      },
+      {
+        carrera: "Ingeniería en Ciberseguridad",
+        items: [
+          { asignatura: "Técnica de Programación", cuatri: "2.º Cuat.", profesor: "Rafael Monserrate" },
+          { asignatura: "Fundamento Social y Dominicana", cuatri: "2.º Cuat. · Sin hora", profesor: "Ruth Dotel" },
+          { asignatura: "Ciudadanía Digital y Ética de las TICs", cuatri: "3.er Cuat.", profesor: "Teudy Xavier Soriano Flores" },
+          { asignatura: "Introducción a la Informática", cuatri: "3.er Cuat.", profesor: "Rafael Monserrate" },
+          { asignatura: "Introducción a las Ciencias Sociales", cuatri: "3.er Cuat.", profesor: "Ruth Dotel" },
+          { asignatura: "Fundamentos de Ciberseguridad", cuatri: "4.º Cuat.", profesor: "Teudy Xavier Soriano Flores" },
+          { asignatura: "Introducción a las Ciencias Sociales", cuatri: "4.º Cuat.", profesor: "Ruth Dotel" },
+          { asignatura: "Base de Datos I", cuatri: "5.º/6.º Cuat.", profesor: "Teudy Xavier Soriano Flores" },
+          { asignatura: "Introducción a la Economía", cuatri: "5.º/6.º Cuat.", profesor: "Sin asignar" },
+          { asignatura: "Inglés Técnico III", cuatri: "5.º/6.º Cuat.", profesor: "Winder Vargas" }
+        ]
+      },
+      {
+        carrera: "Psicología Educativa",
+        items: [
+          { asignatura: "Psicometría II", cuatri: "Cuat. 5", profesor: "Wendy de la Cruz" },
+          { asignatura: "Seminario de desarrollo Humano desde una Perspectiva de Genero", cuatri: "Cuat. 7", profesor: "Raquel Duran" },
+          { asignatura: "Psicología y Familia", cuatri: "Cuat. 7", profesor: "Yovanna Montero" },
+          { asignatura: "Psicofarmacología", cuatri: "Cuat. 7", profesor: "Yovanna Montero" },
+          { asignatura: "Psicología Educativa II", cuatri: "Cuat. 7", profesor: "Virginia Pérez" },
+          { asignatura: "Evaluación Psicológica Del Escolar", cuatri: "Cuat. 8", profesor: "Raquel Duran" },
+          { asignatura: "Trastorno De Desarrollo Y Dificultades De Aprendizaje", cuatri: "Cuat. 9", profesor: "Alcidin Beltré" },
+          { asignatura: "Evaluación E Intervención Psicoeducativa", cuatri: "Cuat. 9", profesor: "Raquel Duran" },
+          { asignatura: "Terapia De Aprendizaje", cuatri: "Cuat. 9", profesor: "Alcidin Beltré" },
+          { asignatura: "Comportamiento Organizacional (OPTATIVA)", cuatri: "Cuat. 10", profesor: "Rafaela Andújar" },
+          { asignatura: "Tec. De Terapia de Aprendizaje", cuatri: "Cuat. 11", profesor: "Alcidin Beltré" }
+        ]
+      },
+      {
+        carrera: "Psicología General",
+        items: [
+          { asignatura: "Int. a la Informática", cuatri: "Cuat. 1", profesor: "Wilkin Ramirez" },
+          { asignatura: "Int. a la Informática", cuatri: "Cuat. 2", profesor: "Ricardo Montilla" },
+          { asignatura: "Estadística Descriptiva", cuatri: "Cuat. 3", profesor: "Anica Encarnación" },
+          { asignatura: "Psicometría II", cuatri: "Cuat. 6", profesor: "Wendy de la Cruz" },
+          { asignatura: "Psicometría I", cuatri: "Cuat. 8 · Sec. 1", profesor: "Wendy de la Cruz" },
+          { asignatura: "Psicometría I", cuatri: "Cuat. 8 · Sec. 2", profesor: "Wendy de la Cruz" },
+          { asignatura: "Psicodiagnóstico", cuatri: "Cuat. 10", profesor: "Wendy de la Cruz" },
+          { asignatura: "Técnica y Terapia de Aprendizaje", cuatri: "Cuat. 11", profesor: "Virginia Pérez" },
+          { asignatura: "Psicología del Consumidor", cuatri: "Cuat. 12", profesor: "Manuela Vilchez" },
+          { asignatura: "Comportamiento Organizacional", cuatri: "Cuat. 12", profesor: "Rafaela Andújar" },
+          { asignatura: "Informática Aplicada a la Psicología", cuatri: "Sin cuat.", profesor: "Sin asignar" },
+          { asignatura: "Tec. de Terapia de Aprendizaje", cuatri: "Sin cuat.", profesor: "Alcidin Beltré" }
+        ]
+      }
+    ];
+
+    const TEACHERS = [
+      "Agustina Geraldo Cuello", "Alcidin Beltré", "Anica Encarnación", "Bolívar Ramírez",
+      "Casandra Rocha", "Cristian Estrada", "Juan Luis Ramirez", "Luz Maria de la Rosa",
+      "Manuel Rosado", "Manuela Vilchez", "Mercedes Perez", "Nahomi Del Rosario (Dra.)",
+      "Odalis del Jesus Aria Batista", "Rafael Monserrate", "Rafaela Andújar", "Ramon Escalante",
+      "Ramón Piña", "Raquel Duran", "Ricardo Montilla", "Ruth Dotel",
+      "Teudy Xavier Soriano Flores", "Virginia Pérez", "Wendy de la Cruz", "Wilkin Ramirez",
+      "Winder Vargas", "Yetsenia de la Rosa", "Yovanna Montero", "Yudy Garrido"
+    ];
+
+    const careerFilter = document.getElementById("careerFilter");
+    const teacherFilter = document.getElementById("teacherFilter");
+    const searchInput = document.getElementById("searchInput");
+    const subjectsContainer = document.getElementById("subjectsContainer");
+    const teachersContainer = document.getElementById("teachersContainer");
+
+    for (const block of DATA) {
+      const opt = document.createElement("option");
+      opt.value = block.carrera;
+      opt.textContent = block.carrera;
+      careerFilter.appendChild(opt);
+    }
+
+    for (const teacher of TEACHERS) {
+      const opt = document.createElement("option");
+      opt.value = teacher;
+      opt.textContent = teacher;
+      teacherFilter.appendChild(opt);
+    }
+
+    const unassignedOpt = document.createElement("option");
+    unassignedOpt.value = "Sin asignar";
+    unassignedOpt.textContent = "Sin asignar";
+    teacherFilter.appendChild(unassignedOpt);
+
+    function render() {
+      const selectedCareer = careerFilter.value;
+      const selectedTeacher = teacherFilter.value;
+      const q = searchInput.value.trim().toLowerCase();
+
+      subjectsContainer.innerHTML = "";
+      let visibleCount = 0;
+      let visibleCareers = 0;
+      const matchedTeachers = new Set();
+      let unassignedCount = 0;
+
+      for (const block of DATA) {
+        if (selectedCareer !== "ALL" && block.carrera !== selectedCareer) continue;
+
+        const filtered = block.items.filter(item => {
+          const matchesTeacher = selectedTeacher === "ALL" || item.profesor === selectedTeacher;
+          const matchesSearch = !q ||
+            item.asignatura.toLowerCase().includes(q) ||
+            item.profesor.toLowerCase().includes(q) ||
+            item.cuatri.toLowerCase().includes(q);
+          return matchesTeacher && matchesSearch;
+        });
+
+        if (filtered.length === 0) continue;
+        visibleCount += filtered.length;
+        visibleCareers += 1;
+
+        for (const item of filtered) {
+          if (item.profesor === "Sin asignar") {
+            unassignedCount += 1;
+          } else {
+            matchedTeachers.add(item.profesor);
+          }
+        }
+
+        const div = document.createElement("div");
+        div.className = "career-block";
+        div.innerHTML = `
+          <div class="career-header">
+            <span>${block.carrera}</span>
+            <span>${filtered.length} asignatura(s)</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48%;">Asignatura</th>
+                <th style="width:22%;">Cuatrimestre / Plan</th>
+                <th style="width:30%;">Profesor</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(item => `
+                <tr>
+                  <td>${item.asignatura}</td>
+                  <td><span class="pill">${item.cuatri}</span></td>
+                  <td>${item.profesor === "Sin asignar" ? '<span class="pill warn">Sin asignar</span>' : item.profesor}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+        subjectsContainer.appendChild(div);
+      }
+
+      if (visibleCount === 0) {
+        subjectsContainer.innerHTML = '<div class="empty-msg">No hay asignaturas que coincidan con los filtros seleccionados.</div>';
+      }
+
+      document.getElementById("totalSubjects").textContent = visibleCount;
+      document.getElementById("totalCareers").textContent = visibleCareers;
+      document.getElementById("subjectsSub").textContent =
+        selectedCareer === "ALL" && selectedTeacher === "ALL" && !q
+          ? "Registros programados en las 8 carreras"
+          : `Filtrado en ${visibleCareers} carrera(s)`;
+
+      const teacherList = (selectedTeacher === "ALL" ? TEACHERS : TEACHERS.filter(t => t === selectedTeacher))
+        .filter(t => {
+          const matchesSearch = !q || t.toLowerCase().includes(q);
+          const matchesCareer = selectedCareer === "ALL" || matchedTeachers.has(t);
+          return matchesSearch && matchesCareer;
+        });
+
+      document.getElementById("totalTeachers").textContent = teacherList.length;
+      document.getElementById("teachersSub").textContent =
+        unassignedCount > 0
+          ? `Incluye ${unassignedCount} registro(s) sin asignar en la vista`
+          : "Sin registros sin asignar en la vista";
+
+      teachersContainer.innerHTML = teacherList.length
+        ? teacherList.map((t, i) => `<div class="teacher-item"><span>${i + 1}.</span>${t}</div>`).join("")
+        : '<div class="empty-msg" style="grid-column:1/-1;">No hay profesores que coincidan con el filtro actual.</div>';
+      document.getElementById("teachersCountLabel").textContent = teacherList.length;
+    }
+
+    careerFilter.addEventListener("change", render);
+    teacherFilter.addEventListener("change", render);
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
